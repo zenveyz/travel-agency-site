@@ -1,0 +1,293 @@
+<!doctype html>
+<html lang="ru">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title data-i18n-title="meta.title">Safar: туры из Ташкента</title>
+  <meta name="description"
+    content="Туры из Ташкента в Турцию, ОАЭ, Египет, Таиланд, Малайзию и на Мальдивы. Бронирование онлайн, ответ в Telegram за час.">
+  <link rel="icon"
+    href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><circle cx='16' cy='16' r='15' fill='%230F8A8F'/><circle cx='12' cy='11' r='6' fill='%23C9F0F2' opacity='.7'/></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&family=Unbounded:wght@500;700&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="/scrollcraft.css">
+  <link rel="stylesheet" href="/css/site.css">
+  <script src="/js/i18n.js"></script>
+</head>
+
+<body>
+
+  <header class="site-bar">
+    <a class="brand" href="/" aria-label="Safar"><span class="brand__mark" aria-hidden="true"></span><span
+        data-brand>Safar</span></a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="#pick" data-i18n="nav.dest">Направления</a>
+      <a href="/hot-tours" data-i18n="nav.hot">Горящие туры</a>
+    </nav>
+    <div class="lang" role="group" aria-label="Language">
+      <button type="button" data-lang="ru">RU</button>
+      <button type="button" data-lang="uz">UZ</button>
+      <button type="button" data-lang="en">EN</button>
+    </div>
+    <a class="btn btn--accent" href="#book" data-book data-i18n="cta">Забронировать</a>
+  </header>
+
+  <main id="top">
+
+    <!-- 1–2 · УЗНАВАНИЕ + МАРШРУТ (пик): глобус держится, прокрутка ведёт полёт -->
+    <section id="route" data-sc-act="pin" data-sc-span="8.5" aria-label="Destinations map">
+      <div data-sc-stage>
+        <div class="globe-col">
+          <div class="globe-wrap"><canvas id="globe" role="img" aria-label="Globe: flights from Tashkent"></canvas>
+          </div>
+          <nav class="route-nav" data-i18n-aria="stories.label" aria-label="Сторис о направлениях"></nav>
+        </div>
+
+        <div class="route-copy">
+          <!-- фото страны: раскрывается кругом из точки на глобусе (globe.js) -->
+          <div class="route-photo" aria-hidden="true"></div>
+          <div class="hero-copy">
+            <h1 data-i18n="hero.title">Весь мир начинается в Ташкенте</h1>
+            <p data-i18n="hero.sub">Подберём тур, оформим всё сами, а вы просто соберёте чемодан.</p>
+            <div class="hero-actions">
+              <a class="btn btn--accent" href="#book" data-book data-i18n="cta">Забронировать</a>
+              <a class="btn btn--ghost" href="/hot-tours" data-i18n="nav.hot">Горящие туры</a>
+            </div>
+          </div>
+
+          <article class="dest-panel" data-dest="turkey" aria-hidden="true">
+            <p class="dest-panel__route"><span data-i18n="route.from">из Ташкента</span><span class="hrs"
+                data-hours="4,5"></span></p>
+            <h2 data-i18n="turkey.name">Турция</h2>
+            <p class="dest-panel__place" data-i18n="turkey.place"></p>
+            <p class="dest-panel__line" data-i18n="turkey.line"></p>
+            <p class="dest-panel__season" data-i18n="turkey.season"></p>
+            <a class="btn btn--accent" href="#book" data-book="turkey" data-i18n="pick.more">Хочу сюда</a>
+          </article>
+          <article class="dest-panel" data-dest="egypt" aria-hidden="true">
+            <p class="dest-panel__route"><span data-i18n="route.from">из Ташкента</span><span class="hrs"
+                data-hours="5"></span></p>
+            <h2 data-i18n="egypt.name">Египет</h2>
+            <p class="dest-panel__place" data-i18n="egypt.place"></p>
+            <p class="dest-panel__line" data-i18n="egypt.line"></p>
+            <p class="dest-panel__season" data-i18n="egypt.season"></p>
+            <a class="btn btn--accent" href="#book" data-book="egypt" data-i18n="pick.more">Хочу сюда</a>
+          </article>
+          <article class="dest-panel" data-dest="uae" aria-hidden="true">
+            <p class="dest-panel__route"><span data-i18n="route.from">из Ташкента</span><span class="hrs"
+                data-hours="3"></span></p>
+            <h2 data-i18n="uae.name">ОАЭ</h2>
+            <p class="dest-panel__place" data-i18n="uae.place"></p>
+            <p class="dest-panel__line" data-i18n="uae.line"></p>
+            <p class="dest-panel__season" data-i18n="uae.season"></p>
+            <a class="btn btn--accent" href="#book" data-book="uae" data-i18n="pick.more">Хочу сюда</a>
+          </article>
+          <article class="dest-panel" data-dest="thailand" aria-hidden="true">
+            <p class="dest-panel__route"><span data-i18n="route.from">из Ташкента</span><span class="hrs"
+                data-hours="7"></span></p>
+            <h2 data-i18n="thailand.name">Таиланд</h2>
+            <p class="dest-panel__place" data-i18n="thailand.place"></p>
+            <p class="dest-panel__line" data-i18n="thailand.line"></p>
+            <p class="dest-panel__season" data-i18n="thailand.season"></p>
+            <a class="btn btn--accent" href="#book" data-book="thailand" data-i18n="pick.more">Хочу сюда</a>
+          </article>
+          <article class="dest-panel" data-dest="malaysia" aria-hidden="true">
+            <p class="dest-panel__route"><span data-i18n="route.from">из Ташкента</span><span class="hrs"
+                data-hours="6,5"></span></p>
+            <h2 data-i18n="malaysia.name">Малайзия</h2>
+            <p class="dest-panel__place" data-i18n="malaysia.place"></p>
+            <p class="dest-panel__line" data-i18n="malaysia.line"></p>
+            <p class="dest-panel__season" data-i18n="malaysia.season"></p>
+            <a class="btn btn--accent" href="#book" data-book="malaysia" data-i18n="pick.more">Хочу сюда</a>
+          </article>
+          <article class="dest-panel dest-panel--peak" data-dest="maldives" aria-hidden="true">
+            <p class="dest-panel__route"><span data-i18n="route.from">из Ташкента</span><span class="hrs"
+                data-hours="4,5"></span></p>
+            <h2 data-i18n="maldives.name">Мальдивы</h2>
+            <p class="dest-panel__place" data-i18n="maldives.place"></p>
+            <p class="dest-panel__line" data-i18n="maldives.line"></p>
+            <p class="dest-panel__season" data-i18n="maldives.season"></p>
+            <a class="btn btn--accent" href="#book" data-book="maldives" data-i18n="pick.more">Хочу сюда</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3 · ВЫБОР: горизонтальная лента -->
+    <section id="pick" data-sc-act="pan" data-sc-span="3.4">
+      <div data-sc-stage>
+        <div class="rail" data-sc-pan="0.06">
+          <div class="rail__lead">
+            <h2 data-i18n="pick.title">Куда полетим?</h2>
+            <p data-i18n="pick.sub"></p>
+          </div>
+          <article class="card">
+            <div data-sc-tilt="5" class="ph ph--turkey" data-photo="turkey" data-alt="Istanbul"></div>
+            <div class="card__body">
+              <h3 data-i18n="turkey.name"></h3>
+              <p class="card__place" data-i18n="turkey.place"></p>
+              <ul class="card__meta">
+                <li class="hrs" data-hours="4,5"></li>
+                <li data-i18n="turkey.season"></li>
+              </ul>
+              <a class="btn" href="#book" data-book="turkey" data-i18n="pick.more"></a>
+            </div>
+          </article>
+          <article class="card">
+            <div data-sc-tilt="5" class="ph ph--egypt" data-photo="egypt" data-alt="Red Sea"></div>
+            <div class="card__body">
+              <h3 data-i18n="egypt.name"></h3>
+              <p class="card__place" data-i18n="egypt.place"></p>
+              <ul class="card__meta">
+                <li class="hrs" data-hours="5"></li>
+                <li data-i18n="egypt.season"></li>
+              </ul>
+              <a class="btn" href="#book" data-book="egypt" data-i18n="pick.more"></a>
+            </div>
+          </article>
+          <article class="card">
+            <div data-sc-tilt="5" class="ph ph--uae" data-photo="uae" data-alt="Dubai"></div>
+            <div class="card__body">
+              <h3 data-i18n="uae.name"></h3>
+              <p class="card__place" data-i18n="uae.place"></p>
+              <ul class="card__meta">
+                <li class="hrs" data-hours="3"></li>
+                <li data-i18n="uae.season"></li>
+              </ul>
+              <a class="btn" href="#book" data-book="uae" data-i18n="pick.more"></a>
+            </div>
+          </article>
+          <article class="card">
+            <div data-sc-tilt="5" class="ph ph--thailand" data-photo="thailand" data-alt="Phuket"></div>
+            <div class="card__body">
+              <h3 data-i18n="thailand.name"></h3>
+              <p class="card__place" data-i18n="thailand.place"></p>
+              <ul class="card__meta">
+                <li class="hrs" data-hours="7"></li>
+                <li data-i18n="thailand.season"></li>
+              </ul>
+              <a class="btn" href="#book" data-book="thailand" data-i18n="pick.more"></a>
+            </div>
+          </article>
+          <article class="card">
+            <div data-sc-tilt="5" class="ph ph--malaysia" data-photo="malaysia" data-alt="Kuala Lumpur"></div>
+            <div class="card__body">
+              <h3 data-i18n="malaysia.name"></h3>
+              <p class="card__place" data-i18n="malaysia.place"></p>
+              <ul class="card__meta">
+                <li class="hrs" data-hours="6,5"></li>
+                <li data-i18n="malaysia.season"></li>
+              </ul>
+              <a class="btn" href="#book" data-book="malaysia" data-i18n="pick.more"></a>
+            </div>
+          </article>
+          <article class="card">
+            <div data-sc-tilt="5" class="ph ph--maldives" data-photo="maldives" data-alt="Maldives"></div>
+            <div class="card__body">
+              <h3 data-i18n="maldives.name"></h3>
+              <p class="card__place" data-i18n="maldives.place"></p>
+              <ul class="card__meta">
+                <li class="hrs" data-hours="4,5"></li>
+                <li data-i18n="maldives.season"></li>
+              </ul>
+              <a class="btn" href="#book" data-book="maldives" data-i18n="pick.more"></a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4 · ДОВЕРИЕ: шаги раскрываются шторкой -->
+    <section class="steps" data-sc-act="flow">
+      <h2 data-i18n="steps.title">Как это работает</h2>
+      <ol class="steps__list">
+        <li class="step" data-sc-reveal="up" data-sc-reveal-at="0.12 0.42"><span class="step__n">1</span>
+          <h3 data-i18n="steps.1.t"></h3>
+          <p data-i18n="steps.1.p"></p>
+        </li>
+        <li class="step" data-sc-reveal="up" data-sc-reveal-at="0.18 0.48"><span class="step__n">2</span>
+          <h3 data-i18n="steps.2.t"></h3>
+          <p data-i18n="steps.2.p"></p>
+        </li>
+        <li class="step" data-sc-reveal="up" data-sc-reveal-at="0.24 0.54"><span class="step__n">3</span>
+          <h3 data-i18n="steps.3.t"></h3>
+          <p data-i18n="steps.3.p"></p>
+        </li>
+      </ol>
+    </section>
+
+    <!-- 5 · СРОЧНОСТЬ: горящие туры из админки -->
+    <section class="hot" data-sc-act="flow" aria-labelledby="hot-h">
+      <div class="hot__head" data-sc-in>
+        <div>
+          <h2 id="hot-h" data-i18n="hot.title">Горящие туры</h2>
+          <p data-i18n="hot.sub"></p>
+        </div>
+        <a class="btn btn--ghost" href="/hot-tours" data-i18n="hot.all">Все горящие туры</a>
+      </div>
+      <div class="tours" id="hot-home"></div>
+    </section>
+
+    <!-- 6 · РЕШЕНИЕ: форма → Telegram. Последний элемент страницы. -->
+    <section id="book" data-sc-act="pin" data-sc-span="1.15">
+      <div data-sc-stage>
+        <div class="book">
+          <div>
+            <h2 data-i18n="book.title">Куда вас отправить?</h2>
+            <p class="book__sub" data-i18n="book.sub"></p>
+            <div class="book__contacts">
+              <a data-phone href="#"></a>
+              <a data-tg href="#" target="_blank" rel="noopener">Telegram</a>
+              <a data-ig href="#" target="_blank" rel="noopener">Instagram</a>
+            </div>
+          </div>
+          <form class="booking" novalidate>
+            <p class="form__tour full" hidden></p>
+            <input type="hidden" name="tourId">
+            <label class="hp" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off"></label>
+            <label><span data-i18n="f.name">Имя</span><input name="name" autocomplete="name" required></label>
+            <label><span data-i18n="f.phone">Телефон</span><input name="phone" type="tel" autocomplete="tel"
+                inputmode="tel" placeholder="+998" required></label>
+            <label><span data-i18n="f.dest">Направление</span><select name="destination"></select></label>
+            <label><span data-i18n="f.date">Когда</span><input name="date" type="month"></label>
+            <label><span data-i18n="f.people">Сколько человек</span><input name="people" type="number" min="1" max="20"
+                value="2"></label>
+            <label class="opt"><span data-i18n="f.contact">Telegram</span><input name="contact"
+                placeholder="@username"></label>
+            <label class="full opt"><span data-i18n="f.comment">Пожелания</span><textarea name="comment"
+                rows="2"></textarea></label>
+            <button class="btn btn--accent full" type="submit" data-i18n="f.send">Забронировать</button>
+            <p class="form__status full" role="status" aria-live="polite"></p>
+          </form>
+        </div>
+        <footer class="foot">
+          <span>© <span data-year></span> <span data-brand>Safar</span>. <span data-i18n="foot.rights"></span></span>
+          <span><a href="/hot-tours" data-i18n="nav.hot"></a></span>
+        </footer>
+      </div>
+    </section>
+
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/topojson-client@3.1.0/dist/topojson-client.min.js"></script>
+  <script src="/scrollcraft.js"></script>
+  <script src="/js/site.js"></script>
+  <script>
+    // Часы перелёта на текущем языке
+    function hours() { document.querySelectorAll('.hrs').forEach(function (e) { var h = I18N.lang === 'en' ? e.dataset.hours.replace(',', '.') : e.dataset.hours; e.textContent = I18N.t('route.hours', { h: h }); }); }
+    document.addEventListener('DOMContentLoaded', hours);
+    document.addEventListener('langchange', hours);
+    document.addEventListener('DOMContentLoaded', function () { ScrollCraft.mount(document.body); });
+  </script>
+  <script src="/js/globe.js" defer></script>
+  <script src="/js/board.js" defer></script>
+  <script src="/js/stories.js" defer></script>
+  <script src="/js/rail.js" defer></script>
+</body>
+
+</html>

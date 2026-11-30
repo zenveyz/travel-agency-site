@@ -1,0 +1,122 @@
+[
+  {
+    "id": "t-antalya-1",
+    "country": "turkey",
+    "title": {
+      "ru": "Анталья, всё включено",
+      "uz": "Antaliya, hammasi kiritilgan",
+      "en": "Antalya, all inclusive"
+    },
+    "text": {
+      "ru": "Пример тура. Первая линия, свой пляж, аквапарк.",
+      "uz": "Namuna tur. Birinchi qator, shaxsiy plyaj, akvapark.",
+      "en": "Sample tour. Beachfront, private beach, water park."
+    },
+    "hotel": "Example Resort Lara",
+    "stars": 5,
+    "nights": 7,
+    "meals": "AI",
+    "date": "2026-12-08",
+    "until": "2026-12-05",
+    "price": 690,
+    "oldPrice": 860,
+    "image": "",
+    "active": true
+  },
+  {
+    "id": "t-dubai-1",
+    "country": "uae",
+    "title": {
+      "ru": "Дубай, Новый год у моря",
+      "uz": "Dubay, dengiz bo'yida Yangi yil",
+      "en": "Dubai, New Year by the sea"
+    },
+    "text": {
+      "ru": "Пример тура. Завтраки, трансфер, вид на залив.",
+      "uz": "Namuna tur. Nonushta, transfer, ko'rfaz manzarasi.",
+      "en": "Sample tour. Breakfast, transfer, bay view."
+    },
+    "hotel": "Example Marina Hotel",
+    "stars": 4,
+    "nights": 5,
+    "meals": "BB",
+    "date": "2026-12-29",
+    "until": "2026-12-20",
+    "price": 980,
+    "oldPrice": 1190,
+    "image": "",
+    "active": true
+  },
+  {
+    "id": "t-sharm-1",
+    "country": "egypt",
+    "title": {
+      "ru": "Шарм-эль-Шейх, риф у отеля",
+      "uz": "Sharm-ash-Shayx, mehmonxona yonida rif",
+      "en": "Sharm El Sheikh, house reef"
+    },
+    "text": {
+      "ru": "Пример тура. Снорклинг прямо с пирса.",
+      "uz": "Namuna tur. Snorkling to'g'ridan-to'g'ri pirsdan.",
+      "en": "Sample tour. Snorkelling straight off the pier."
+    },
+    "hotel": "Example Reef Resort",
+    "stars": 5,
+    "nights": 8,
+    "meals": "AI",
+    "date": "2026-12-12",
+    "until": "2026-12-08",
+    "price": 740,
+    "oldPrice": 910,
+    "image": "",
+    "active": true
+  },
+  {
+    "id": "t-phuket-1",
+    "country": "thailand",
+    "title": {
+      "ru": "Пхукет, 10 ночей",
+      "uz": "Puket, 10 kecha",
+      "en": "Phuket, 10 nights"
+    },
+    "text": {
+      "ru": "Пример тура. Карон, бассейн, рядом рынок.",
+      "uz": "Namuna tur. Karon, basseyn, yaqinida bozor.",
+      "en": "Sample tour. Karon beach, pool, market nearby."
+    },
+    "hotel": "Example Karon Villa",
+    "stars": 4,
+    "nights": 10,
+    "meals": "BB",
+    "date": "2026-12-15",
+    "until": "2026-12-10",
+    "price": 1120,
+    "oldPrice": 1350,
+    "image": "",
+    "active": true
+  },
+  {
+    "id": "t-maldives-1",
+    "country": "maldives",
+    "title": {
+      "ru": "Мальдивы, вилла на воде",
+      "uz": "Maldiv, suv ustidagi villa",
+      "en": "Maldives, overwater villa"
+    },
+    "text": {
+      "ru": "Пример тура. Гидросамолёт, полупансион.",
+      "uz": "Namuna tur. Gidrosamolyot, yarim pansion.",
+      "en": "Sample tour. Seaplane transfer, half board."
+    },
+    "hotel": "Example Lagoon Island",
+    "stars": 5,
+    "nights": 7,
+    "meals": "HB",
+    "date": "2027-01-10",
+    "until": "2026-12-25",
+    "price": 2890,
+    "oldPrice": 3400,
+    "image": "",
+    "active": true
+  }
+]

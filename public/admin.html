@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Админка · Safar</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%230E2A33'/></svg>">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #F4EFE6; --card: #fff; --ink: #0E2A33; --soft: #5A7179; --line: #E3DACA;
+    --sea: #0F8A8F; --accent: #FF6B4A; --ok: #13804F; --err: #C8371B;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 500 15px/1.45 Manrope, system-ui, sans-serif; }
+  button, input, select, textarea { font: inherit; color: inherit; }
+  .wrap { max-width: 1180px; margin: 0 auto; padding: 24px 16px 80px; }
+  header { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 20px; }
+  header h1 { font-size: 22px; margin: 0 auto 0 0; }
+  .tabs { display: flex; gap: 6px; }
+  .btn { border: 0; border-radius: 12px; padding: 10px 16px; min-height: 42px; font-weight: 700; cursor: pointer; background: var(--ink); color: #fff; }
+  .btn--light { background: #fff; color: var(--ink); box-shadow: inset 0 0 0 1.5px var(--line); }
+  .btn--accent { background: var(--accent); }
+  .btn--danger { background: #fff; color: var(--err); box-shadow: inset 0 0 0 1.5px #F1C9BF; }
+  .btn[aria-pressed="true"] { background: var(--ink); color: #fff; box-shadow: none; }
+  .btn:disabled { opacity: .5; cursor: default; }
+  .card { background: var(--card); border-radius: 18px; border: 1px solid var(--line); padding: 20px; }
+  .login { max-width: 380px; margin: 14vh auto; display: grid; gap: 14px; }
+  label { display: grid; gap: 5px; font-size: 13px; font-weight: 700; color: var(--soft); }
+  input, select, textarea { border: 1.5px solid var(--line); background: #FCFAF6; border-radius: 10px; padding: 10px 12px; min-height: 42px; width: 100%; }
+  input:focus, select:focus, textarea:focus { outline: none; border-color: var(--sea); background: #fff; }
+  textarea { min-height: 70px; resize: vertical; }
+  .grid { display: grid; grid-template-columns: 320px 1fr; gap: 18px; align-items: start; }
+  .list { display: grid; gap: 8px; }
+  .item { display: grid; grid-template-columns: 56px 1fr; gap: 10px; align-items: center; text-align: left; background: #fff; border: 1.5px solid var(--line); border-radius: 14px; padding: 8px; cursor: pointer; }
+  .item[aria-current="true"] { border-color: var(--sea); box-shadow: 0 0 0 3px #DDF2EF; }
+  .item img, .item .noimg { width: 56px; height: 44px; border-radius: 8px; object-fit: cover; background: #DDF2EF; }
+  .item b { display: block; font-size: 14px; }
+  .item small { color: var(--soft); }
+  .item.off { opacity: .55; }
+  .form { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+  .form .c2 { grid-column: span 2; } .form .c4 { grid-column: 1 / -1; }
+  .lang-tabs { display: flex; gap: 6px; grid-column: 1 / -1; }
+  .lang-tabs .btn { min-height: 34px; padding: 6px 12px; }
+  .lang-pane { grid-column: 1 / -1; display: grid; gap: 12px; }
+  .lang-pane[hidden] { display: none; }
+  .preview { width: 100%; aspect-ratio: 16/10; border-radius: 12px; object-fit: cover; background: #DDF2EF; display: block; }
+  .row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+  .switch { display: flex; align-items: center; gap: 8px; font-weight: 700; color: var(--ink); font-size: 14px; }
+  .switch input { width: 20px; min-height: 20px; }
+  .bar { position: sticky; bottom: 0; margin-top: 18px; display: flex; gap: 10px; align-items: center; flex-wrap: wrap; background: rgba(244,239,230,.92); backdrop-filter: blur(8px); padding: 12px 0; }
+  .msg { font-weight: 700; } .msg.ok { color: var(--ok); } .msg.err { color: var(--err); }
+  .dirty { color: var(--accent); font-weight: 700; }
+  table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  th, td { text-align: left; padding: 10px 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { color: var(--soft); font-size: 12px; text-transform: uppercase; letter-spacing: .04em; }
+  .hint { color: var(--soft); font-size: 13px; margin: 0; }
+  [hidden] { display: none !important; }
+  @media (max-width: 860px) { .grid { grid-template-columns: 1fr; } .form { grid-template-columns: 1fr 1fr; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <form class="card login" id="login">
+    <h1 style="margin:0;font-size:22px">Админка Safar</h1>
+    <label>Пароль<input type="password" name="password" autocomplete="current-password" required></label>
+    <button class="btn" type="submit">Войти</button>
+    <p class="msg err" id="login-msg"></p>
+    <p class="hint">Пароль задаётся в файле <code>.env</code> (ADMIN_PASSWORD).</p>
+  </form>
+
+  <div id="app" hidden>
+    <header>
+      <h1>Админка Safar</h1>
+      <div class="tabs">
+        <button class="btn btn--light" data-tab="tours" aria-pressed="true">Горящие туры</button>
+        <button class="btn btn--light" data-tab="bookings" aria-pressed="false">Заявки</button>
+      </div>
+      <button class="btn btn--light" id="tg-test" type="button">Проверить Telegram</button>
+      <a class="btn btn--light" href="/hot-tours" target="_blank" rel="noopener" style="text-decoration:none">Открыть сайт ↗</a>
+      <button class="btn btn--light" id="logout" type="button">Выйти</button>
+    </header>
+
+    <section id="tab-tours">
+      <div class="grid">
+        <div>
+          <div class="row" style="margin-bottom:10px">
+            <button class="btn btn--accent" id="add" type="button">+ Новый тур</button>
+          </div>
+          <div class="list" id="list"></div>
+        </div>
+
+        <div class="card">
+          <p class="hint" id="empty-hint">Выберите тур слева или нажмите «Новый тур».</p>
+          <form class="form" id="edit" hidden>
+            <label class="c2">Страна
+              <select name="country">
+                <option value="turkey">Турция</option><option value="egypt">Египет</option>
+                <option value="uae">ОАЭ</option><option value="thailand">Таиланд</option><option value="malaysia">Малайзия</option><option value="maldives">Мальдивы</option>
+              </select>
+            </label>
+            <label class="c2 switch" style="align-self:end"><input type="checkbox" name="active"> Показывать на сайте</label>
+
+            <div class="lang-tabs" role="group" aria-label="Язык">
+              <button class="btn btn--light" type="button" data-l="ru" aria-pressed="true">Русский</button>
+              <button class="btn btn--light" type="button" data-l="uz" aria-pressed="false">O'zbekcha</button>
+              <button class="btn btn--light" type="button" data-l="en" aria-pressed="false">English</button>
+            </div>
+            <div class="lang-pane" data-pane="ru"><label>Название (RU)<input name="title.ru"></label><label>Описание (RU)<textarea name="text.ru"></textarea></label></div>
+            <div class="lang-pane" data-pane="uz" hidden><label>Nomi (UZ)<input name="title.uz"></label><label>Tavsif (UZ)<textarea name="text.uz"></textarea></label></div>
+            <div class="lang-pane" data-pane="en" hidden><label>Title (EN)<input name="title.en"></label><label>Description (EN)<textarea name="text.en"></textarea></label></div>
+
+            <label class="c2">Отель<input name="hotel"></label>
+            <label>Звёзды<select name="stars"><option value="0">—</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></label>
+            <label>Питание
+              <select name="meals"><option value="AI">Всё включено</option><option value="BB">Завтраки</option><option value="HB">Полупансион</option><option value="FB">Полный пансион</option><option value="RO">Без питания</option></select>
+            </label>
+            <label>Ночей<input name="nights" type="number" min="1" max="60"></label>
+            <label>Дата вылета<input name="date" type="date"></label>
+            <label>Показывать до<input name="until" type="date"></label>
+            <label>Цена, $<input name="price" type="number" min="0"></label>
+            <label>Старая цена, $<input name="oldPrice" type="number" min="0"></label>
+
+            <div class="c4">
+              <img class="preview" id="preview" alt="">
+              <div class="row" style="margin-top:10px">
+                <label class="btn btn--light" style="display:inline-flex;align-items:center;color:var(--ink)">Загрузить фото
+                  <input type="file" id="file" accept="image/jpeg,image/png,image/webp" hidden>
+                </label>
+                <button class="btn btn--light" type="button" id="no-photo">Без фото</button>
+                <span class="hint">JPG/PNG/WEBP до 5 МБ. Без фото берётся фото страны.</span>
+              </div>
+              <input type="hidden" name="image">
+            </div>
+
+            <div class="c4 row">
+              <button class="btn btn--light" type="button" id="dup">Дублировать</button>
+              <button class="btn btn--danger" type="button" id="del">Удалить</button>
+            </div>
+          </form>
+        </div>
+      </div>
+
+      <div class="bar">
+        <button class="btn" id="save" type="button">Сохранить изменения</button>
+        <span class="dirty" id="dirty" hidden>Есть несохранённые изменения</span>
+        <span class="msg" id="msg"></span>
+      </div>
+    </section>
+
+    <section id="tab-bookings" hidden>
+      <div class="card" style="overflow:auto">
+        <table>
+          <thead><tr><th>Когда</th><th>Имя</th><th>Телефон</th><th>Тур / направление</th><th>Дата</th><th>Чел.</th><th>Комментарий</th></tr></thead>
+          <tbody id="bookings"></tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+</div>
+
+<script src="/js/admin.js"></script>
+</body>
+</html>
