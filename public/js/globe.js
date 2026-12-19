@@ -25,7 +25,7 @@
       im.alt = ''; im.decoding = 'async';
       im.className = 'route-photo__img ph--' + d.id;
       im.onerror = function () { im.removeAttribute('src'); im.classList.add('is-empty'); };
-      im.src = '/img/' + d.id + '.jpg';
+      im.src = 'img/' + d.id + '.jpg';
       photoBox.appendChild(im);
       return im;
     });
@@ -447,7 +447,7 @@
       b.setAttribute('aria-label', I18N.t('story.open', { c: name }));
       var ring = document.createElement('span'); ring.className = 'story-dot__ring';
       var face = document.createElement('span'); face.className = 'story-dot__face ph--' + d.id;
-      var im = new Image(); im.alt = ''; im.src = '/img/' + d.id + '.jpg';
+      var im = new Image(); im.alt = ''; im.src = 'img/' + d.id + '.jpg';
       im.onerror = function () { im.remove(); };
       face.appendChild(im); ring.appendChild(face);
       var cap = document.createElement('span'); cap.className = 'story-dot__name'; cap.textContent = name;

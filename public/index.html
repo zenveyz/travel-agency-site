@@ -14,9 +14,9 @@
   <link
     href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&family=Unbounded:wght@500;700&display=swap"
     rel="stylesheet">
-  <link rel="stylesheet" href="/scrollcraft.css">
-  <link rel="stylesheet" href="/css/site.css">
-  <script src="/js/i18n.js"></script>
+  <link rel="stylesheet" href="scrollcraft.css">
+  <link rel="stylesheet" href="css/site.css">
+  <script src="js/i18n.js"></script>
 
   
 </head>
@@ -24,11 +24,11 @@
 <body>
 
   <header class="site-bar">
-    <a class="brand" href="/" aria-label="Safar"><span class="brand__mark" aria-hidden="true"></span><span
+    <a class="brand" href="./" aria-label="Safar"><span class="brand__mark" aria-hidden="true"></span><span
         data-brand>Safar</span></a>
     <nav class="site-nav" aria-label="Main">
       <a href="#pick" data-i18n="nav.dest">Направления</a>
-      <a href="/hot-tours" data-i18n="nav.hot">Горящие туры</a>
+      <a href="hot-tours" data-i18n="nav.hot">Горящие туры</a>
     </nav>
     <div class="lang" role="group" aria-label="Language">
       <button type="button" data-lang="ru">RU</button>
@@ -57,7 +57,7 @@
             <p data-i18n="hero.sub">Подберём тур, оформим всё сами, а вы просто соберёте чемодан.</p>
             <div class="hero-actions">
               <a class="btn btn--accent" href="#book" data-book data-i18n="cta">Забронировать</a>
-              <a class="btn btn--ghost" href="/hot-tours" data-i18n="nav.hot">Горящие туры</a>
+              <a class="btn btn--ghost" href="hot-tours" data-i18n="nav.hot">Горящие туры</a>
             </div>
           </div>
 
@@ -229,7 +229,7 @@
           <h2 id="hot-h" data-i18n="hot.title">Горящие туры</h2>
           <p data-i18n="hot.sub"></p>
         </div>
-        <a class="btn btn--ghost" href="/hot-tours" data-i18n="hot.all">Все горящие туры</a>
+        <a class="btn btn--ghost" href="hot-tours" data-i18n="hot.all">Все горящие туры</a>
       </div>
       <div class="tours" id="hot-home"></div>
     </section>
@@ -268,7 +268,7 @@
         </div>
         <footer class="foot">
           <span>© <span data-year></span> <span data-brand>Safar</span>. <span data-i18n="foot.rights"></span></span>
-          <span><a href="/hot-tours" data-i18n="nav.hot"></a></span>
+          <span><a href="hot-tours" data-i18n="nav.hot"></a></span>
         </footer>
       </div>
     </section>
@@ -277,8 +277,8 @@
 
   <script src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/topojson-client@3.1.0/dist/topojson-client.min.js"></script>
-  <script src="/scrollcraft.js"></script>
-  <script src="/js/site.js"></script>
+  <script src="scrollcraft.js"></script>
+  <script src="js/site.js"></script>
   <script>
     // Часы перелёта на текущем языке
     function hours() { document.querySelectorAll('.hrs').forEach(function (e) { var h = I18N.lang === 'en' ? e.dataset.hours.replace(',', '.') : e.dataset.hours; e.textContent = I18N.t('route.hours', { h: h }); }); }
@@ -286,10 +286,10 @@
     document.addEventListener('langchange', hours);
     document.addEventListener('DOMContentLoaded', function () { ScrollCraft.mount(document.body); });
   </script>
-  <script src="/js/globe.js" defer></script>
-  <script src="/js/board.js" defer></script>
-  <script src="/js/stories.js" defer></script>
-  <script src="/js/rail.js" defer></script>
+  <script src="js/globe.js" defer></script>
+  <script src="js/board.js" defer></script>
+  <script src="js/stories.js" defer></script>
+  <script src="js/rail.js" defer></script>
 </body>
 
 </html>

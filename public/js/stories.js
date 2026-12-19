@@ -61,7 +61,7 @@
 
   function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
   function bg(id, src) {
-    var im = el('img', 'story__bg ph--' + id); im.alt = ''; im.src = src || '/img/' + id + '.jpg';
+    var im = el('img', 'story__bg ph--' + id); im.alt = ''; im.src = src || 'img/' + id + '.jpg';
     im.onerror = function () { im.removeAttribute('src'); };
     return im;
   }
@@ -70,7 +70,7 @@
     var d = DEST[cur], id = d.id, name = t(id + '.name');
     who.textContent = name;
     sub.textContent = t('route.from') + ' · ' + t('route.hours', { h: I18N.lang === 'en' ? d.hours.replace(',', '.') : d.hours });
-    avatar.src = '/img/' + id + '.jpg';
+    avatar.src = 'img/' + id + '.jpg';
     stage.innerHTML = ''; video = null; duration = SLIDE_MS;
     stage.className = 'story__stage story__stage--' + slide;
 
@@ -79,7 +79,7 @@
       // видео, если загружено в public/img/stories/
       var v = el('video', 'story__bg');
       v.muted = true; v.playsInline = true; v.preload = 'auto'; v.setAttribute('playsinline', '');
-      v.src = '/img/stories/' + id + '.mp4';
+      v.src = 'img/stories/' + id + '.mp4';
       v.addEventListener('loadedmetadata', function () {
         if (v !== video) return;
         duration = Math.min(VIDEO_MAX_MS, Math.max(SLIDE_MS, (v.duration || 5) * 1000));

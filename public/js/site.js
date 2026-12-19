@@ -8,7 +8,7 @@
     (root || document).querySelectorAll('[data-photo]').forEach(function (box) {
       if (box.dataset.ready) return; box.dataset.ready = '1';
       var name = box.getAttribute('data-photo');
-      var src = box.getAttribute('data-src') || ('/img/' + name + '.jpg');
+      var src = box.getAttribute('data-src') || ('img/' + name + '.jpg');
       var img = new Image();
       img.alt = box.getAttribute('data-alt') || '';
       img.loading = 'lazy'; img.decoding = 'async';
@@ -26,7 +26,7 @@
         var mob = new Image();
         mob.onload = function () { img.src = mob.src; };
         mob.onerror = function () { img.src = src; };
-        mob.src = '/img/' + name + '-m.jpg';
+        mob.src = 'img/' + name + '-m.jpg';
       } else img.src = src;
       box.appendChild(img);
     });
@@ -41,8 +41,8 @@
     a.dataset.country = tour.country;
     var ph = el('div', 'tour__img ph ph--' + tour.country);
     ph.setAttribute('data-photo', 'tour-' + tour.id);
-    if (tour.image) ph.setAttribute('data-src', tour.image);
-    else ph.setAttribute('data-src', '/img/' + tour.country + '.jpg');
+    if (tour.image) ph.setAttribute('data-src', tour.image.replace(/^\//, ''));
+    else ph.setAttribute('data-src', 'img/' + tour.country + '.jpg');
     ph.setAttribute('data-alt', I18N.pick(tour.title));
     a.appendChild(ph);
     if (tour.oldPrice > tour.price) {
@@ -79,11 +79,26 @@
   var toursCache = null; // один запрос на всю страницу (табло, сторис и карточки берут отсюда)
   function loadTours() {
     if (!toursCache) {
-      toursCache = fetch('/api/tours').then(function (r) { return r.ok ? r.json() : []; })
+      // Без сервера (демо на GitHub Pages) берём туры из статичного tours.json
+      // и фильтруем так же, как сервер: только активные и не просроченные.
+      var fromFile = function () {
+        return fetch('tours.json').then(function (r) { return r.ok ? r.json() : []; }).then(function (list) {
+          var today = new Date().toISOString().slice(0, 10);
+          return list.filter(function (x) { return x.active && (!x.until || x.until >= today); });
+        });
+      };
+      toursCache = fetch('api/tours').then(function (r) { return r.ok ? r.json() : fromFile(); })
+        .catch(fromFile)
+        .then(function (list) {
+          list.forEach(function (x) { if (x.image) x.image = x.image.replace(/^\//, ''); });
+          return list;
+        })
         .catch(function () { return []; });
     }
     return toursCache;
   }
+  // На GitHub Pages нет сервера: заявку отправить некуда, показываем демо-ответ
+  var STATIC_HOST = /\.github\.io$/.test(location.hostname);
   function renderTours(container, filter, limit) {
     return loadTours().then(function (list) {
       var items = list.filter(function (x) { return !filter || filter === 'all' || x.country === filter; });
@@ -178,11 +193,14 @@
       }
       var btn = form.querySelector('button[type=submit]');
       btn.disabled = true; status.textContent = '…'; status.dataset.state = '';
-      fetch('/api/book', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) })
-        .then(function (r) { return r.json().then(function (j) { return { ok: r.ok && j.ok }; }); })
+      var send = STATIC_HOST
+        ? new Promise(function (ok) { setTimeout(function () { ok({ ok: true, demo: true }); }, 500); })
+        : fetch('api/book', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) })
+          .then(function (r) { return r.json().then(function (j) { return { ok: r.ok && j.ok }; }); });
+      send
         .then(function (res) {
           if (res.ok) {
-            status.textContent = t('f.ok'); status.dataset.state = 'ok';
+            status.textContent = t(res.demo ? 'f.demo' : 'f.ok'); status.dataset.state = 'ok';
             ticket.issue(); // корешок с данными пассажира отрывается, штамп «Талон выдан»
             form.reset(); if (sel) fillDestSelect(sel);
             var tid = form.querySelector('[name=tourId]'); if (tid) tid.value = '';
